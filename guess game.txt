@@ -1,0 +1,64 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+int main() {
+    int i=0;
+    int gnum=1;
+while(i==0)
+{
+    printf("game %d STARTING NOW: \n", gnum);
+srand(time(0));
+int min;
+int max;
+int not=0;
+printf("give max number of tries \n");
+scanf("%d",&not);
+printf("give max\n");
+scanf("%d",&max);
+printf("give min\n");
+scanf("%d",&min);
+    int num=((rand()%(max-min+1))+min);
+    int gn=0;
+    int t=1;
+    int g;
+char choice='\0';
+
+printf("please type the number \n");
+scanf("%d",&gn);
+while(gn!=num)
+{
+       while(gn>max || gn<min)
+       {printf("number must be within the (%d - %d) limit \n give another number \n", min, max);
+           scanf("%d",&gn);
+       }
+    t=t+1;
+    printf("GUESS AGAIN \n");
+    scanf("%d",&gn);
+    
+    if(not<=t)
+    {break;}
+}
+
+if (gn==num)
+{
+printf("number is correct \n");
+if(not==t)
+{printf("you tried the maximum amount %d \n", not);}
+if(not!=t)
+{printf("you have tried %d times \n", t);}
+}
+if(gn!=num)
+{printf("you failed \n");
+    printf("you have ran out of tries \n");
+}
+printf("play another game? ;)  y or n? \n");
+scanf(" %c",&choice);
+if (choice=='n')
+{printf("game end");   break;}
+else
+{
+    gnum+=gnum;
+    printf(" \n");}
+}
+    return 0;
+}
